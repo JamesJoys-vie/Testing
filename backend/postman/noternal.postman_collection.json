@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Noternal PHP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "<set-your-api-base-url>/api" },
+    { "key": "noteId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"student@example.com\",\"displayName\":\"Student User\",\"password\":\"password\",\"confirmPassword\":\"password\"}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"student@example.com\",\"password\":\"password\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Current User",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "Create Note",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Postman note\",\"content\":\"Created from Postman\"}"
+        },
+        "url": "{{baseUrl}}/notes"
+      }
+    },
+    {
+      "name": "List Notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notes"
+      }
+    },
+    {
+      "name": "Update Note",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Updated note\",\"content\":\"Autosave payload\",\"labels\":[\"project\",\"idea\"]}"
+        },
+        "url": "{{baseUrl}}/notes/{{noteId}}"
+      }
+    },
+    {
+      "name": "Lock Note",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"password\":\"1234\",\"confirmPassword\":\"1234\"}"
+        },
+        "url": "{{baseUrl}}/notes/{{noteId}}/lock"
+      }
+    },
+    {
+      "name": "Unlock Note",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"password\":\"1234\"}"
+        },
+        "url": "{{baseUrl}}/notes/{{noteId}}/unlock"
+      }
+    },
+    {
+      "name": "Create Label",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"school\"}"
+        },
+        "url": "{{baseUrl}}/labels"
+      }
+    },
+    {
+      "name": "Share Note",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"demo.friend@example.com\",\"permission\":\"read\"}"
+        },
+        "url": "{{baseUrl}}/notes/{{noteId}}/shares"
+      }
+    }
+  ]
+}
